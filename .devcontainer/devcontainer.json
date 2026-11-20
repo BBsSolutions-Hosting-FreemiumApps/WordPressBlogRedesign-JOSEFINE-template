@@ -1,6 +1,6 @@
 {
   "name": "Josie Stargazer",
-  "image": "mcr.microsoft.com/devcontainers/base:1-ubuntu-24.04",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
   "forwardPorts": [8000],
   "portsAttributes": {
     "8000": {
