@@ -21,8 +21,7 @@ Secties (data-section-labels): hero, text, services, cta, about, reviews, contac
 - Productiedomein invullen (canonical, og:url, robots.txt, sitemap.xml.example)
 
 **Infrastructuur:**
-- GitHub Pages aanzetten (preview; echte klantsites via Cloudflare Pages)
-- Cloudflare-domein koppelen (main is productie; _headers staat klaar)
+- Cloudflare-domein koppelen (main is productie; _headers staat klaar). GitHub Pages werkt niet voor deze repo: de site staat dan op team.github.io/repo/, waardoor de root-relatieve paden (/css/style.css) breken.
 
 **Repo-instellingen (via gh api; dezelfde inrichting als de kopie template):**
 - squash-only (merge en rebase uit), delete-branch aan, auto-merge aan, wiki uit
@@ -31,6 +30,6 @@ Secties (data-section-labels): hero, text, services, cta, about, reviews, contac
 
 ## Snelstart
 
-1. Codespaces werkt meteen: devcontainer staat klaar, preview met python3 -m http.server 8000. Root-relatieve paden werken niet via file://.
+1. Codespaces is de preview: groene Code-knop, tab Codespaces, nieuwe codespace openen. De devcontainer start de site-preview automatisch op poort 8000 en Codespaces opent de preview; anders Poorten-paneel → Site-preview → openen. Root-relatieve paden werken niet via file://.
 2. Vereist vóór visuele controle: de binaire assets uit de Nog te doen-lijst staan er pas na de git-kopieerklus.
 3. Vlak voor livegang: doorloop de go-live-checklist in AGENTS.md (geen placeholders meer, JSON-LD gevalideerd, sitemap/robots.txt/llm.txt bijgewerkt, alle head-tags gevuld).
