@@ -22,7 +22,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Uitchecken
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, vastgepind op SHA volgens org-beleid
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, vastgepind op SHA volgens org-beleid
 
       # GH Pages dient een repo op een subpad (org.github.io/repo/); de site gebruikt
       # root-relatieve paden voor de echte hosting (domein = root). Deze stap herschrijft
@@ -39,13 +39,16 @@ jobs:
           find _site -name '*.html' -exec sed -i "0,/<head>/s//<head>\n    <meta name=\"robots\" content=\"noindex\">/" {} +
 
       - name: Pages configureren
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5, vastgepind op SHA volgens org-beleid
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0, vastgepind op SHA volgens org-beleid
 
+      # upload-pages-artifact v3.0.1 roept intern actions/upload-artifact@v4 (tag, geen
+      # SHA) aan en wordt daardoor geblokkeerd door het org-beleid; v4.0.0 pinnt intern
+      # zelf op een volledige SHA en is daardoor wel toegestaan.
       - name: Artifact uploaden
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3, vastgepind op SHA volgens org-beleid
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0, vastgepind op SHA volgens org-beleid
         with:
           path: _site
 
       - name: Publiceren naar GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4, vastgepind op SHA volgens org-beleid
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5, vastgepind op SHA volgens org-beleid
