@@ -1,0 +1,40 @@
+name: PR-validatie
+
+on:
+  pull_request:
+    branches: [main, readme]
+
+jobs:
+  validatie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, vastgepind op SHA volgens org-beleid
+        with:
+          fetch-depth: 0
+
+      - name: Oude naam-controle (sitebestanden)
+        run: |
+          if git diff "origin/${{ github.base_ref }}...HEAD" --unified=0 -- '*.html' 'css/*' llm.txt robots.txt | grep '^+' | grep -v '^+++' | grep -E 'BBs Site Template|bbss-site-template'; then
+            echo "::error::Toegevoegde regels in sitebestanden bevatten de oude naam (BBs Site Template / bbss-site-template)."
+            exit 1
+          fi
+          echo "Geen oude naam in toegevoegde regels."
+
+      - name: Sync-controle (negen gesyncte content-bestanden)
+        run: |
+          SYNC="css/style.css 404.html .pages.yml.example llm.txt AGENTS.md NOVAMIRA.md robots.txt favicon.svg .gitignore"
+          if [ "${{ github.base_ref }}" = "readme" ]; then
+            if git diff --quiet origin/main HEAD -- $SYNC; then
+              echo "Sync in orde: de negen gesyncte content-bestanden zijn identiek aan main."
+            else
+              echo "::error::De gesyncte content-bestanden wijken af van main; een readme-sync-PR moet ze identiek maken."
+              git diff --stat origin/main HEAD -- $SYNC
+              exit 1
+            fi
+          else
+            if git diff --quiet origin/readme HEAD -- $SYNC; then
+              echo "Geen gesyncte bestanden gewijzigd."
+            else
+              echo "::warning::Deze PR wijzigt gesyncte bestanden; na de merge volgt een readme-sync-PR (main-first)."
+            fi
+          fi
