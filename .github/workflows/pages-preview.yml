@@ -1,0 +1,51 @@
+name: pages-preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-preview"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Uitchecken
+        uses: actions/checkout@v4
+
+      # GH Pages dient een repo op een subpad (org.github.io/repo/); de site gebruikt
+      # root-relatieve paden voor de echte hosting (domein = root). Deze stap herschrijft
+      # uitsluitend in de gepubliceerde kopie de paden naar het subpad en zet er een
+      # noindex-tag in. Aan de broncode in de repo wordt niets veranderd.
+      - name: Site klaarzetten (subpad-omzetting + noindex)
+        env:
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          mkdir -p _site
+          cp -r index.html 404.html favicon.svg llm.txt css assets privacy _site/
+          find _site -name '*.html' -exec sed -i "s|href=\"/|href=\"/$REPO/|g; s|src=\"/|src=\"/$REPO/|g" {} +
+          sed -i "s|url(\"/|url(\"/$REPO/|g" _site/css/style.css
+          find _site -name '*.html' -exec sed -i "0,/<head>/s//<head>\n    <meta name=\"robots\" content=\"noindex\">/" {} +
+
+      - name: Pages configureren
+        uses: actions/configure-pages@v5
+
+      - name: Artifact uploaden
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Publiceren naar GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
