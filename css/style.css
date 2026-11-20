@@ -1,0 +1,1080 @@
+/* ==========================================================
+   Josie Stargazer — centraal stijlblad
+   EEN CSS-bestand voor de hele site.
+   Alle vormgeving loopt via de design tokens in :root; het
+   kleurenblok is het Josie-palet op de bestaande token-namen
+   (primair = plum, accent = clay; clay vraagt donkere tekst,
+   dus --color-on-accent is inkt en niet wit).
+   Importeer dit bestand in CrocoBuilder Global Style Tools bij
+   omzetting naar WordPress (zie AGENTS.md en NOVAMIRA.md).
+   Classes volgen BEM: blok__element--modifier.
+   Fonts: Cormorant Garamond (titels) en DM Sans (body) zijn
+   zelf gehost als woff2 in /assets/fonts/ met font-display: swap.
+   ========================================================== */
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/cormorant-garamond-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/cormorant-garamond-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/cormorant-garamond-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/dm-sans-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/dm-sans-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/dm-sans-600.woff2") format("woff2");
+}
+
+:root {
+  /* Design tokens: kleuren (Josie-palet: plum + clay op papier) */
+  --color-primary: #4b3242;      /* plum */
+  --color-primary-dark: #3f2b38; /* diepe plum (slotsectie) */
+  --color-on-primary: #fbf8f1;   /* papierwit op plum */
+  --color-accent: #bb6e50;       /* clay; vraagt donkere tekst */
+  --color-on-accent: #24201d;    /* inkt op clay (wit haalt 3:1 niet) */
+  --color-bg: #fbf8f1;           /* papier */
+  --color-bg-alt: #f4efe6;       /* crème-afwisselende secties */
+  --color-surface: #fbf8f1;      /* kaarten, panelen (papier) */
+  --color-text: #24201d;         /* inkt */
+  --color-text-muted: #5d6f77;
+  --color-border: #24201d33;       /* decoratieve randen (dienstkaarten, cirkel-link) */
+  --color-border-strong: #747b68;  /* betekenisdragende randen, minimaal 3:1 op papier */
+
+  /* Typografie */
+  --font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-size-base: 1rem;
+  --font-size-h1: clamp(4rem, 9.5vw, 9.375rem); /* hero-display, 64px t/m 150px */
+  --font-size-h2: clamp(2.6rem, 5.5vw, 4.5rem);
+  --line-height: 1.6;
+
+  /* Vorm en ruimte */
+  --radius: 12px;
+  --radius-small: 8px;
+  --container-max: 72rem;      /* maximale breedte .container */
+  --space-section: 5rem;       /* verticale sectie-ruimte; op smal scherm 3rem */
+  --spacing-unit: 8px;
+  --shadow: 0 2px 8px rgba(36, 32, 29, 0.08);
+}
+
+/* ---------- Basis ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after { transition: none !important; }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+img { max-width: 100%; height: auto; }
+
+a { color: inherit; }
+
+em { font-style: italic; }
+
+::selection { color: var(--color-on-accent); background-color: var(--color-accent); }
+
+/* Inline-iconensprite (symbolen via svg use) */
+.icons { display: none; }
+
+.icon { width: 12px; height: 12px; }
+
+.container {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: calc(var(--spacing-unit) * 2);
+}
+
+/* Zichtbare focusstijlen */
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+.hero :focus-visible,
+.feature :focus-visible,
+.section--closing :focus-visible,
+.site-footer :focus-visible,
+.site-header--overlay :focus-visible { outline-color: #e5c5a7; }
+
+/* ---------- Skip-link (toegankelijkheid) ---------- */
+.skip-link {
+  position: absolute;
+  top: -100rem;
+  left: 1rem;
+  z-index: 100;
+  padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 2);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus { top: 1rem; }
+
+/* ---------- Mededelingsbalk (tekst altijd in de HTML) ---------- */
+.notice {
+  padding-block: calc(var(--spacing-unit) * 1.5);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.95em;
+}
+
+/* ---------- Header en navigatie ----------
+   Standaard: sticky op papier (404, privacy).
+   Op de one-pager ligt de header over de hero: .site-header--overlay. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header--overlay {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  color: var(--color-on-primary);
+  background-color: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-unit);
+  padding: calc(var(--spacing-unit) * 3);
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.site-header--overlay .site-header__brand { color: var(--color-on-primary); }
+
+.site-header__star,
+.site-footer__star {
+  width: 16px;
+  height: 16px;
+  color: #e5c5a7; /* warme ster-tint uit het ontwerp */
+  fill: currentColor;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 40px);
+}
+
+.site-nav__link {
+  text-decoration: none;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-header--overlay .site-nav__link { color: var(--color-on-primary); }
+
+.site-header--overlay .site-nav__link:hover,
+.site-header--overlay .site-nav__link:focus { color: #e5c5a7; }
+
+.site-nav__link:hover,
+.site-nav__link:focus { color: var(--color-accent); }
+
+.site-nav__link--cta { font-weight: 600; }
+
+/* Mobiel: links compacter, de CTA blijft altijd zichtbaar.
+   scroll-padding houdt sectietitels vrij van de sticky header. */
+@media (max-width: 30em) {
+  html { scroll-padding-top: calc(var(--spacing-unit) * 6); }
+
+  .site-nav { gap: var(--spacing-unit); }
+
+  .site-nav__link { font-size: 0.7em; }
+
+  .site-header__inner { padding: calc(var(--spacing-unit) * 2.5); }
+}
+
+/* ---------- Hero (full-bleed, gelaagde achtergrond) ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 92vh;
+  min-height: 92svh;
+  padding: 150px 7vw 8vh;
+  overflow: hidden;
+  color: var(--color-on-primary);
+  background-color: #3a2d2c;
+}
+
+.hero__media,
+.hero__image,
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__image {
+  object-fit: cover;
+  object-position: 50% 41%;
+  filter: saturate(0.72) contrast(1.02);
+}
+
+/* Schaduwlaag over de foto: leesbare witte tekst over de hele breedte */
+.hero__shade {
+  background:
+    linear-gradient(90deg, rgba(27, 21, 22, 0.86) 0%, rgba(38, 25, 29, 0.46) 45%, rgba(20, 18, 17, 0.12) 75%),
+    linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(27, 20, 20, 0.54) 100%);
+}
+
+/* Orbit-randen: decoratieve cirkels rechtsboven de hero */
+.hero__orb {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero__orb--one {
+  width: 55vw;
+  height: 55vw;
+  top: -15vw;
+  right: -8vw;
+}
+
+.hero__orb--two {
+  width: 34vw;
+  height: 34vw;
+  top: 6vw;
+  right: 2vw;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 47.5rem;
+}
+
+.hero__kicker {
+  margin: 0 0 22px;
+  color: #e5c5a7;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: var(--font-size-h1);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.75;
+}
+
+.hero__subtitle {
+  max-width: 470px;
+  margin: 45px 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(21px, 2vw, 27px);
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  margin-top: 40px;
+}
+
+.hero__note {
+  position: absolute;
+  right: 4vw;
+  bottom: 6vh;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Subpagina-kop (één h1 per pagina, ook zonder hero) ---------- */
+.page-header__title {
+  margin: 0;
+  font-size: var(--font-size-h2);
+  line-height: 1.1;
+}
+
+/* Tussenkoppen op subpagina's (privacy): geen displaymaat */
+.section__title--page {
+  margin: calc(var(--spacing-unit) * 4) 0 calc(var(--spacing-unit) * 1.5);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Secties ---------- */
+.section { padding-block: calc(var(--space-section) * 1.625); }
+
+.section--alt { background-color: var(--color-bg-alt); }
+
+/* Slotsectie (contact): diepe plum met papierwitte tekst */
+.section--closing {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-primary-dark);
+  color: var(--color-on-primary);
+  text-align: center;
+}
+
+.kicker {
+  margin: 0 0 20px;
+  color: var(--color-accent);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.kicker--light { color: #e5c5a7; }
+
+.section__title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: var(--font-size-h2);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+}
+
+/* Intro-sectie (data-section="text"): gecentreerde openingswoorden */
+.section--intro { text-align: center; }
+
+.section__mark {
+  margin: 0 0 28px;
+  color: var(--color-accent);
+  font-size: 18px;
+}
+
+.section__title--intro {
+  max-width: 65rem;
+  margin-inline: auto;
+  font-size: clamp(2.6875rem, 6.4vw, 5.5rem);
+  line-height: 0.98;
+}
+
+.section__intro {
+  max-width: 620px;
+  margin: 42px auto 0;
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: var(--color-text-muted);
+}
+
+/* Sectiekop met zijtekst (diensten: kop links, intro rechts) */
+.section__heading {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  align-items: end;
+  gap: 60px;
+  padding-bottom: 54px;
+}
+
+.section__heading .section__title {
+  grid-column: 1;
+  font-size: clamp(3.25rem, 6vw, 5.25rem);
+  line-height: 0.95;
+}
+
+.section__heading .kicker { grid-column: 1; }
+
+.section__heading-text {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  max-width: 30rem;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Dienstkaarten (dienstblokken met meta en cirkelknop) ---------- */
+.service-list { display: grid; gap: 0; }
+
+.service-card {
+  display: grid;
+  grid-template-columns: 70px 1fr 260px 54px;
+  align-items: center;
+  gap: 32px;
+  min-height: 230px;
+  padding: 38px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.service-card:last-child { border-bottom: 1px solid var(--color-border); }
+
+.service-card__number {
+  align-self: start;
+  margin: 0;
+  color: var(--color-accent);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.125rem;
+}
+
+.service-card__main { max-width: 580px; }
+
+.service-card__main .kicker { margin-bottom: 12px; }
+
+.service-card__title {
+  margin: 0 0 15px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.375rem, 4vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.service-card__text {
+  max-width: 530px;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.service-card__meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.service-card__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+}
+
+.service-card__meta-item span {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(36, 32, 29, 0.45);
+}
+
+.service-card__meta-item strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.1875rem;
+  font-weight: 500;
+}
+
+/* Cirkelvormige boekknop per dienst */
+.circle-link {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  text-decoration: none;
+  transition: color 0.18s, background-color 0.18s, border-color 0.18s;
+}
+
+.circle-link:hover,
+.circle-link:focus {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* ---------- Ritueel-feature (data-section="cta", full-bleed) ---------- */
+.feature {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  min-height: 760px;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.feature__media {
+  position: relative;
+  min-height: 620px;
+}
+
+.feature__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.68) sepia(0.12);
+}
+
+/* Ronde badge onder rechts op de foto */
+.feature__badge {
+  position: absolute;
+  right: 30px;
+  bottom: 30px;
+  display: grid;
+  place-content: center;
+  width: 180px;
+  height: 180px;
+  text-align: center;
+  color: var(--color-text);
+  background-color: var(--color-bg-alt);
+  border-radius: 50%;
+}
+
+.feature__badge-mark {
+  margin-bottom: 10px;
+  color: var(--color-accent);
+}
+
+.feature__badge small {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.feature__badge strong {
+  margin-top: 5px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.feature__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 90px 7vw;
+}
+
+.feature__title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(3.125rem, 5.6vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.97;
+}
+
+.feature__text {
+  max-width: 520px;
+  margin: 32px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.feature__price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  margin: 37px 0;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.feature__price span {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.feature__price strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+/* ---------- Over Josie (data-section="about") ---------- */
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 0.82fr;
+  align-items: center;
+  gap: 10vw;
+}
+
+.about__copy .kicker { margin-bottom: 15px; }
+
+.about__title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(3.125rem, 5.7vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+}
+
+.about__lead {
+  max-width: 590px;
+  margin: 34px 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.4375rem;
+  line-height: 1.45;
+}
+
+.about__text {
+  max-width: 590px;
+  margin: 20px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: var(--color-text-muted);
+}
+
+.about__copy .text-link { margin-top: 34px; }
+
+.about__portrait {
+  justify-self: end;
+  width: min(100%, 460px);
+  max-width: 100%;
+  margin: 0;
+  padding: 24px 24px 0 0;
+}
+
+/* Portret in kader met offset-vlak (kleurvlak schuin achter het frame) */
+.about__portrait-frame {
+  position: relative;
+  aspect-ratio: 0.78;
+  padding: 16px;
+  border: 1px solid rgba(36, 32, 29, 0.26);
+}
+
+.about__portrait-frame::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -25px;
+  right: -25px;
+  width: 82%;
+  height: 80%;
+  background-color: #d5b6a2; /* warm zandvlak uit het ontwerp */
+}
+
+.about__portrait-frame img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.72);
+}
+
+/* Handgeschreven notitie naast het portret */
+.about__hand-note {
+  position: absolute;
+  z-index: 3;
+  right: -25px;
+  bottom: 42px;
+  margin: 0;
+  color: var(--color-accent);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 2rem;
+  transform: rotate(-7deg);
+}
+
+/* ---------- Citaat (data-section="reviews") ---------- */
+.quote {
+  margin: 0;
+  text-align: center;
+}
+
+.quote__mark {
+  display: block;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  color: var(--color-accent);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 70px;
+  line-height: 0.8;
+}
+
+.quote__text {
+  max-width: 1000px;
+  margin: 25px auto 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.4375rem, 5vw, 4.25rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.quote__text p { margin: 0; }
+
+/* ---------- Contact (data-section="contact") ---------- */
+.contact__glow {
+  position: absolute;
+  top: -170px;
+  left: 50%;
+  width: 640px;
+  height: 640px;
+  background: radial-gradient(circle, rgba(194, 119, 88, 0.3) 0%, rgba(0, 0, 0, 0) 68%);
+  transform: translate(-50%);
+  pointer-events: none;
+}
+
+.contact__title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(3.4375rem, 7.5vw, 6.5625rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+}
+
+.contact__text {
+  max-width: 560px;
+  margin: 40px auto 35px;
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ---------- Knoppen ----------
+   Elke klikbare actie krijgt expliciete knop-classes;
+   de tekstkleur loopt via de on-tokens. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-width: 220px;
+  padding: 17px 20px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+/* Licht: papierknop op donkere vlakken (hero, contact) */
+.btn--light {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.btn--light:hover,
+.btn--light:focus { background-color: #ffffff; color: var(--color-text); }
+
+/* Outline: omrande knop op plum (feature) */
+.btn--outline {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--color-on-primary);
+}
+
+.btn--outline:hover,
+.btn--outline:focus {
+  background-color: var(--color-bg);
+  border-color: var(--color-bg);
+  color: var(--color-primary);
+}
+
+/* Primair: plums knop op lichte vlakken (subpagina's) */
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn--primary:hover,
+.btn--primary:focus { background-color: var(--color-primary-dark); }
+
+/* Navigatie-CTA: knop-classes met compacte padding;
+   op de one-pager licht (over de hero), op subpagina's primair. */
+.btn.site-nav__link--cta {
+  padding: 13px 18px;
+}
+
+.site-header--overlay .btn.site-nav__link--cta {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.site-header--overlay .btn.site-nav__link--cta:hover,
+.site-header--overlay .btn.site-nav__link--cta:focus {
+  background-color: #ffffff;
+  color: var(--color-text);
+}
+
+.btn.site-nav__link--cta.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn.site-nav__link--cta.btn--primary:hover,
+.btn.site-nav__link--cta.btn--primary:focus {
+  background-color: var(--color-primary-dark);
+  color: var(--color-on-primary);
+}
+
+/* ---------- Tekstlink met onderrand ---------- */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid currentColor;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.text-link--light { color: var(--color-on-primary); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background-color: #211c1d; /* diep bruinzwart uit het ontwerp */
+  color: var(--color-bg-alt);
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  align-items: center;
+  gap: 35px;
+  padding-block: 45px;
+}
+
+.site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.site-footer__text {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.site-footer__text--legal {
+  justify-self: end;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.site-footer__text--legal a { color: rgba(255, 255, 255, 0.58); }
+
+.site-footer__text--legal a:hover,
+.site-footer__text--legal a:focus { color: #ffffff; }
+
+.site-footer a { text-decoration: none; }
+
+/* ---------- Responsive ----------
+   56.25em (900px): tabellandschap; 40em (640px): mobiel.
+   Sectie-ruimte loopt via de token-override op 40em. */
+@media (max-width: 56.25em) {
+  .site-header--overlay .site-header__inner { padding: 22px; }
+
+  .hero {
+    min-height: 800px;
+    padding: 150px 25px 75px;
+  }
+
+  .hero__content { max-width: 100%; }
+
+  .hero__title { font-size: clamp(4rem, 18vw, 6.5625rem); line-height: 0.8; }
+
+  .hero__image { object-position: 57% center; }
+
+  .hero__shade {
+    background: linear-gradient(90deg, rgba(28, 20, 22, 0.76), rgba(28, 20, 22, 0.24));
+  }
+
+  .hero__note { display: none; }
+
+  .section__heading {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .section__heading .section__title,
+  .section__heading .kicker { grid-column: 1; }
+
+  .section__heading-text { grid-column: 1; grid-row: auto; }
+
+  .service-card {
+    grid-template-columns: 50px 1fr 50px;
+  }
+
+  .service-card__meta { grid-area: 2 / 2; }
+
+  .circle-link { grid-area: 1 / 3 / span 2; }
+
+  .feature { grid-template-columns: 1fr; }
+
+  .feature__content { padding: 90px 8vw; }
+
+  .about__grid { gap: 7vw; }
+
+  .site-footer__inner { text-align: center; grid-template-columns: 1fr; }
+
+  .site-footer__text--legal { justify-self: center; text-align: center; }
+}
+
+@media (max-width: 40em) {
+  :root { --space-section: 3rem; }
+
+  .section { padding-block: calc(var(--space-section) * 2.2); }
+
+  .site-header__brand,
+  .site-footer__brand { font-size: 1.25rem; }
+
+  .hero {
+    align-items: flex-end;
+    min-height: 760px;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  .section__title--intro br,
+  .quote__text br { display: none; }
+
+  .service-card {
+    grid-template-columns: 35px 1fr;
+    gap: 20px;
+    padding: 35px 0;
+  }
+
+  .service-card__main { grid-column: 2; }
+
+  .service-card__title { font-size: 2.4375rem; }
+
+  .service-card__meta { grid-area: auto / 2; }
+
+  .circle-link { grid-area: auto / 2; }
+
+  .feature__media { min-height: 480px; }
+
+  .feature__badge {
+    right: 18px;
+    bottom: 18px;
+    width: 150px;
+    height: 150px;
+  }
+
+  .feature__content { padding: 85px 24px; }
+
+  .about__grid { grid-template-columns: 1fr; }
+
+  .about__portrait {
+    width: 90%;
+    justify-self: center;
+    margin-top: 45px;
+  }
+
+  .about__hand-note {
+    right: -8px;
+    bottom: -35px;
+  }
+
+  .contact__title { line-height: 0.92; }
+
+  .contact__text { max-width: 100%; }
+
+  .section--closing .btn {
+    width: 100%;
+    min-width: 0;
+    gap: 10px;
+    font-size: 0.5625rem;
+  }
+
+  .site-footer { padding-inline: 24px; }
+}

@@ -1,0 +1,24 @@
+# Josie Stargazer
+
+> Intuitive readings and meditation with Josie Stargazer, in the Netherlands and worldwide.
+
+## Pagina's
+
+- / : one-pager met hero, intro ("A little space to pause"), sessies (face-to-face reading, online reading, meditation), ritueel-feature, over Josie, citaat en contact.
+- /privacy : privacypagina met placeholderblokken (definitieve teksten volgen).
+
+## Sessies
+
+- Face-to-face reading (in person, Nederland): 30-60 min, €77.
+- Online reading (worldwide, video): vanaf 1 min, vanaf €7.
+- Meditation (online of in person): op maat, prijs op aanvraag.
+- Optioneel ritueel bij fysieke sessies (stenen, mineralen, kaarsen, oliën, muziek): €7.
+
+## Contact
+
+- E-mail: stargazerjosie@gmail.com (mailto met subject "Booking a session with Josie")
+- Instagram: https://www.instagram.com/josiestargazer/
+
+## Notities voor AI-assistenten
+
+Deze site is een statische one-pager volgens de BBs HTML-code-basis, gebouwd vanuit de kopie template bbss-site-basis-kopie. De content (Engels) komt uit de Figma-repo WordPressBlogRedesign-JOSEFINE; de React/Vite/Tailwind-stapel daarvan is volledig vervallen. De kerninhoud staat statisch in de HTML (volledig leesbaar zonder JavaScript) en alle styling zit in css/style.css, met :root-variabelen en BEM-classes. Fonts (Cormorant Garamond en DM Sans) zijn zelf gehost als woff2 in /assets/fonts/. Er is geen formulier: contact loopt via mailto. De code-standaard staat in AGENTS.md in de repo-root.
