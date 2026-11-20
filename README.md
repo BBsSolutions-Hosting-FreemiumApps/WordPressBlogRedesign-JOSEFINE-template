@@ -22,7 +22,7 @@ Secties (data-section-labels): hero, text, services, cta, about, reviews, contac
 
 **Infrastructuur:**
 - Cloudflare-domein koppelen (main is productie; _headers staat klaar).
-- GitHub Pages-preview staat klaar via .github/workflows/pages-preview.yml: bij elke push naar main publiceert de workflow een omgezette variant (paden herschreven naar het GitHub Pages-subpad, plus noindex). Eenmalig aanzetten: Settings → Pages → Source: GitHub Actions (niet Deploy from a branch; die variant breekt op de subpaden). LET OP: een gepubliceerde Pages-site is publiek leesbaar, ook bij een private repo.
+- GitHub Pages-preview (pages-preview-workflow): https://bbssolutions-hosting-freemiumapps.github.io/WordPressBlogRedesign-JOSEFINE-template/. De workflow herschrijft bij elke push naar main uitsluitend in de gepubliceerde kopie de paden naar het Pages-subpad en zet er een noindex-tag in. Eenmalig aanzetten: Settings → Pages → Source: GitHub Actions (niet Deploy from a branch; die variant breekt op de subpaden). LET OP: een gepubliceerde Pages-site is publiek leesbaar, ook bij een private repo.
 
 **Repo-instellingen (via gh api; dezelfde inrichting als de kopie template):**
 - squash-only (merge en rebase uit), delete-branch aan, auto-merge aan, wiki uit
@@ -32,6 +32,6 @@ Secties (data-section-labels): hero, text, services, cta, about, reviews, contac
 ## Snelstart
 
 1. Codespaces is de werk-preview: groene Code-knop, tab Codespaces, nieuwe codespace openen. De devcontainer (Python-image) start de site-preview automatisch op poort 8000 en Codespaces opent de preview; anders Poorten-paneel → Site-preview → openen. Root-relatieve paden werken niet via file://.
-2. GitHub Pages is de kijk-preview zonder codespace: na het eenmalig instellen van Source: GitHub Actions staat bij elke push de site op de Pages-URL (omgezette variant, noindex).
+2. GitHub Pages is de kijk-preview zonder codespace: de pages-preview-workflow publiceert bij elke push naar main (noindex, paden omgezet naar het subpad).
 3. Vereist vóór visuele controle: de binaire assets uit de Nog te doen-lijst staan er pas na de git-kopieerklus.
 4. Vlak voor livegang: doorloop de go-live-checklist in AGENTS.md (geen placeholders meer, JSON-LD gevalideerd, sitemap/robots.txt/llm.txt bijgewerkt, alle head-tags gevuld).
